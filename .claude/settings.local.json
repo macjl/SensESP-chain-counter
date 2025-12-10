@@ -8,7 +8,11 @@
       "Bash(chmod:*)",
       "Bash(git push)",
       "Bash(~/src/claude-config/install.sh:*)",
-      "Bash(env)"
+      "Bash(env)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Bash(system_profiler:*)",
+      "Bash(kextstat:*)"
     ],
     "deny": [],
     "ask": []
