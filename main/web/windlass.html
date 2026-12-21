@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windlass · HALMET</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #ecf5f8;
+      background: #10191e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1.5rem 1rem; }
+    main { max-width: 29rem; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    h1 { font-size: 1.8rem; margin: 0 0 .65rem; }
+    a { color: #9de0df; }
+    section, form { background: #18262d; border: 1px solid #354952; border-radius: 1rem; padding: 1rem; }
+    .length { margin: 0 0 .85rem; padding: 0 0 .8rem; border-bottom: 1px solid #354952; }
+    .length dt { color: #b6c8cf; font-size: .9rem; }
+    .length dd { margin: 0; color: #a4e7e2; font-size: 2rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    #status { margin: 0 0 .85rem; min-height: 1.5em; color: #c9dade; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    button, input { font: inherit; border-radius: .65rem; }
+    button { font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .48; cursor: default; }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #e8faff; outline-offset: 3px; }
+    .move { min-height: 5.5rem; border: 1px solid #62858b; background: #203d46; color: #f0fbfc;
+      touch-action: none; user-select: none; -webkit-user-select: none; }
+    .move[data-active] { background: #a4e7e2; color: #0e2930; }
+    .move span { display: block; font-size: 1.45rem; }
+    #hint { color: #b6c8cf; margin: .85rem 0 0; font-size: .9rem; }
+    form { margin-top: .8rem; }
+    input { width: 100%; margin: .3rem 0 .7rem; border: 1px solid #62858b; padding: .6rem; }
+    form button { background: #a4e7e2; color: #0e2930; border: 0; padding: .65rem 1rem; }
+  </style>
+  <script defer src="/windlass.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Windlass</h1>
+      <a href="/">espOS Status</a>
+    </header>
+    <section aria-label="Windlass control">
+      <dl class="length">
+        <dt>Deployed chain</dt>
+        <dd id="chain-length">—</dd>
+      </dl>
+      <p id="status" role="status">Connecting to HALMET…</p>
+      <div class="controls">
+        <button class="move" type="button" data-direction="up" aria-describedby="hint" disabled><span aria-hidden="true">↑</span>Raise</button>
+        <button class="move" type="button" data-direction="down" aria-describedby="hint" disabled><span aria-hidden="true">↓</span>Lower</button>
+      </div>
+      <p id="hint">Hold a button to move the chain. Release to stop.</p>
+    </section>
+    <form id="login" hidden>
+      <label for="key">espOS API key</label>
+      <input id="key" type="password" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button type="submit">Log in</button>
+    </form>
+  </main>
+</body>
+</html>

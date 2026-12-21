@@ -1,0 +1,53 @@
+name: Firmware CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  counter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          submodules: true
+          persist-credentials: false
+      - run: |
+          cc -std=c17 -Wall -Wextra -Werror -pedantic -fsanitize=undefined \
+            -I main main/chain_counter.c tests/chain_counter_test.c -o /tmp/chain-counter-test
+          /tmp/chain-counter-test
+          cc -std=c17 -Wall -Wextra -Werror -pedantic -fsanitize=undefined \
+            -I main main/windlass_control.c tests/windlass_control_test.c -o /tmp/windlass-control-test
+          /tmp/windlass-control-test
+          n2k=espos/components/espos_n2k/third_party/NMEA2000/src
+          c++ -std=c++17 -fsanitize=undefined -I main -I "$n2k" \
+            main/windlass_status.cpp tests/windlass_status_test.cpp \
+            "$n2k/N2kMessages.cpp" "$n2k/N2kMsg.cpp" "$n2k/N2kTimer.cpp" "$n2k/N2kStream.cpp" \
+            -o /tmp/windlass-status-test
+          /tmp/windlass-status-test
+
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [esp32, esp32c3]
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          submodules: true
+          persist-credentials: false
+      - id: idf
+        run: |
+          version=$(cat .idf-version)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: espressif/esp-idf-ci-action@e6f5c74232b1ccd4c97ed641f1e48553853f1fd5 # v1.2.0
+        with:
+          esp_idf_version: ${{ steps.idf.outputs.version }}
+          target: ${{ matrix.target }}
+          command: idf.py build

@@ -1,0 +1,31 @@
+{
+  "namespace": "windlass",
+  "version": 1,
+  "title": "Windlass relays",
+  "keys": [
+    {
+      "name": "enabled",
+      "type": "bool",
+      "default": false,
+      "title": "Enable windlass relay control",
+      "description": "Control the two active-high relay outputs from the HALMET web page or Signal K.",
+      "restart_required": true
+    },
+    {
+      "name": "up_gpio",
+      "type": "string",
+      "default": "32",
+      "enum": ["13", "14", "16", "17", "32", "33"],
+      "title": "UP relay GPIO",
+      "restart_required": true
+    },
+    {
+      "name": "down_gpio",
+      "type": "string",
+      "default": "33",
+      "enum": ["13", "14", "16", "17", "32", "33"],
+      "title": "DOWN relay GPIO",
+      "restart_required": true
+    }
+  ]
+}

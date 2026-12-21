@@ -1,0 +1,221 @@
+{
+  "namespace": "counter",
+  "version": 1,
+  "title": "Chain counter",
+  "keys": [
+    {
+      "name": "gypsy_m",
+      "type": "float",
+      "default": 0.25,
+      "title": "Gypsy circumference",
+      "group": "Calibration",
+      "restart_required": true,
+      "min": 1e-06,
+      "unit": "m",
+      "description": "Chain moved by one complete turn of the gypsy (one Hall pulse)."
+    },
+    {
+      "name": "up_delay_ms",
+      "type": "int",
+      "default": 2000,
+      "title": "UP hold time",
+      "group": "Calibration",
+      "restart_required": true,
+      "min": 0,
+      "unit": "ms",
+      "description": "Time to keep the UP direction after the command is released."
+    },
+    {
+      "name": "down_delay_ms",
+      "type": "int",
+      "default": 2000,
+      "title": "DOWN hold time",
+      "group": "Calibration",
+      "restart_required": true,
+      "min": 0,
+      "unit": "ms",
+      "description": "Time to keep the DOWN direction after the command is released."
+    },
+    {
+      "name": "up_gpio",
+      "type": "int",
+      "default": @up_gpio@,
+      "title": "GPIO",
+      "group": "UP",
+      "restart_required": true,
+      "min": -1,
+      "max": 39,
+      "description": "A distinct input GPIO. Set to -1 until wired."
+    },
+    {
+      "name": "up_deb_ms",
+      "type": "int",
+      "default": 15,
+      "title": "Debounce time",
+      "group": "UP",
+      "restart_required": true,
+      "min": 0,
+      "unit": "ms",
+      "description": "The input level must stay stable for this long."
+    },
+    {
+      "name": "up_invert",
+      "type": "bool",
+      "default": false,
+      "title": "Active low",
+      "group": "UP",
+      "restart_required": true,
+      "description": "Treat a low electrical level as active."
+    },
+    {
+      "name": "down_gpio",
+      "type": "int",
+      "default": @down_gpio@,
+      "title": "GPIO",
+      "group": "DOWN",
+      "restart_required": true,
+      "min": -1,
+      "max": 39,
+      "description": "A distinct input GPIO. Set to -1 until wired."
+    },
+    {
+      "name": "down_deb_ms",
+      "type": "int",
+      "default": 15,
+      "title": "Debounce time",
+      "group": "DOWN",
+      "restart_required": true,
+      "min": 0,
+      "unit": "ms",
+      "description": "The input level must stay stable for this long."
+    },
+    {
+      "name": "down_invert",
+      "type": "bool",
+      "default": false,
+      "title": "Active low",
+      "group": "DOWN",
+      "restart_required": true,
+      "description": "Treat a low electrical level as active."
+    },
+    {
+      "name": "hall_gpio",
+      "type": "int",
+      "default": @hall_gpio@,
+      "title": "GPIO",
+      "group": "Hall sensor",
+      "restart_required": true,
+      "min": -1,
+      "max": 39,
+      "description": "A distinct input GPIO. Set to -1 until wired."
+    },
+    {
+      "name": "hall_deb_ms",
+      "type": "int",
+      "default": 15,
+      "title": "Debounce time",
+      "group": "Hall sensor",
+      "restart_required": true,
+      "min": 0,
+      "unit": "ms",
+      "description": "The input level must stay stable for this long."
+    },
+    {
+      "name": "hall_invert",
+      "type": "bool",
+      "default": false,
+      "title": "Active low",
+      "group": "Hall sensor",
+      "restart_required": true,
+      "description": "Treat a low electrical level as active."
+    },
+    {
+      "name": "reset_gpio",
+      "type": "int",
+      "default": @reset_gpio@,
+      "title": "GPIO",
+      "group": "RESET",
+      "restart_required": true,
+      "min": -1,
+      "max": 39,
+      "description": "A distinct input GPIO. Set to -1 until wired."
+    },
+    {
+      "name": "reset_deb_ms",
+      "type": "int",
+      "default": 15,
+      "title": "Debounce time",
+      "group": "RESET",
+      "restart_required": true,
+      "min": 0,
+      "unit": "ms",
+      "description": "The input level must stay stable for this long."
+    },
+    {
+      "name": "reset_invert",
+      "type": "bool",
+      "default": false,
+      "title": "Active low",
+      "group": "RESET",
+      "restart_required": true,
+      "description": "Treat a low electrical level as active."
+    },
+    {
+      "name": "n2k_enabled",
+      "type": "bool",
+      "default": @n2k_enabled@,
+      "title": "Publish chain length over NMEA 2000",
+      "group": "NMEA 2000",
+      "restart_required": true
+    },
+    {
+      "name": "can_tx_gpio",
+      "type": "int",
+      "default": @can_tx_gpio@,
+      "title": "CAN TX GPIO",
+      "group": "NMEA 2000",
+      "restart_required": true,
+      "min": -1,
+      "max": 39
+    },
+    {
+      "name": "can_rx_gpio",
+      "type": "int",
+      "default": @can_rx_gpio@,
+      "title": "CAN RX GPIO",
+      "group": "NMEA 2000",
+      "restart_required": true,
+      "min": -1,
+      "max": 39
+    },
+    {
+      "name": "windlass_id",
+      "type": "int",
+      "default": 0,
+      "title": "Windlass identifier",
+      "group": "NMEA 2000",
+      "restart_required": true,
+      "min": 0,
+      "max": 252,
+      "description": "Identifies the windlass within this NMEA 2000 device."
+    },
+    {
+      "name": "length_path",
+      "type": "string",
+      "default": "navigation.anchor.rodeDeployed",
+      "title": "Deployed length path",
+      "group": "Signal K",
+      "restart_required": true,
+      "maxLength": 95
+    },
+    {
+      "name": "direction_path",
+      "type": "string",
+      "default": "navigation.anchor.chainDirection",
+      "title": "Direction path",
+      "group": "Signal K",
+      "restart_required": true,
+      "maxLength": 95
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Keep the GPIO ISR usable while NVS or OTA operations disable the flash cache.
+CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
+CONFIG_ESPOS_N2K_NODE=y

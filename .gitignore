@@ -1,1 +1,8 @@
-.pio
+.pio/
+build/
+build-*/
+sdkconfig
+sdkconfig.old
+sdkconfig.local
+managed_components/
+*.pem
