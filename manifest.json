@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "app": "chain_counter",
+  "builds": [
+    {
+      "version": "0.4.1",
+      "target": "esp32",
+      "channel": "beta",
+      "url": "v0.4.1/chain-counter-esp32-v0.4.1-ota.bin",
+      "size": 1445888,
+      "sha256": "77289362d461d5bf5bd64844ea453b6ec60a42487d5fbd5d55203b44cec1d195",
+      "notes": "Updates espOS to 0.45.1."
+    },
+    {
+      "version": "0.4.1",
+      "target": "esp32c3",
+      "channel": "beta",
+      "url": "v0.4.1/chain-counter-esp32c3-v0.4.1-ota.bin",
+      "size": 1511424,
+      "sha256": "1f5b334ac2a0d9229c954dc600eadf827ae5ef7a5d07712c341ed2ea12440fec",
+      "notes": "Updates espOS to 0.45.1."
+    },
+    {
+      "version": "0.4.0",
+      "target": "esp32",
+      "channel": "beta",
+      "url": "v0.4.0/chain-counter-esp32-v0.4.0-ota.bin",
+      "size": 1445888,
+      "sha256": "9cc4a4549ee60a75b77f25ef90b4e959948d026d28d022179cc8234235dd45ad",
+      "notes": "First public preview of Chain Counter on espOS."
+    },
+    {
+      "version": "0.4.0",
+      "target": "esp32c3",
+      "channel": "beta",
+      "url": "v0.4.0/chain-counter-esp32c3-v0.4.0-ota.bin",
+      "size": 1511424,
+      "sha256": "1f438e2b1c9010497c9117feb3b89a47bc554466fdc602fdf98a0cad6b416b05",
+      "notes": "First public preview of Chain Counter on espOS."
+    }
+  ]
+}
